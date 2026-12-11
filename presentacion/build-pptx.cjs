@@ -108,7 +108,7 @@ const READY_OVERRIDE = new Set(['Gólgota']);
   const box = (s, x, y, w, h, fill, o = {}) => s.addShape(o.round === false ? pres.ShapeType.rect : pres.ShapeType.roundRect, {
     x: I(x), y: I(y), w: I(w), h: I(h), fill: { color: fill, transparency: o.transparency || 0 },
     line: o.line ? { color: o.line, width: o.lineW || 0.75 } : { color: fill, width: 0, transparency: 100 },
-    rectRadius: o.r ?? 0.14, shadow: o.shadow ? { type: 'outer', color: '14293A', opacity: 0.12, blur: 8, offset: 3, angle: 90 } : undefined,
+    ...(o.ellipse || o.round === false ? {} : { rectRadius: Math.min(o.r ?? 0.14, I(Math.min(w, h)) / 2) }), // adj ≤ 50000 (PowerPoint) shadow: o.shadow ? { type: 'outer', color: '14293A', opacity: 0.12, blur: 8, offset: 3, angle: 90 } : undefined,
     ...nm(o.g, o.fx),
   });
   const txt = (s, text, x, y, w, h, o = {}) => s.addText(text, {
@@ -588,6 +588,9 @@ const READY_OVERRIDE = new Set(['Gólgota']);
   for (let si = 0; si < slideFiles.length; si++) {
     const f = slideFiles[si];
     let xml = await zip.file(f).async('string');
+    // pptxgenjs da id 25 fijo al número de lámina: si choca con otra forma se renumera (ids únicos por lámina).
+    { const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map((m) => +m[1]); const max = Math.max(0, ...ids);
+      xml = xml.replace(/<p:cNvPr id="(\d+)" name="Slide Number Placeholder/g, (m, id) => (ids.filter((x) => x === +id).length > 1 ? `<p:cNvPr id="${max + 1}" name="Slide Number Placeholder` : m)); }
     // id de forma por objectName
     const shapes = [];
     const re = /<p:cNvPr id="(\d+)" name="(anim\|[^"]+)"/g; let m;

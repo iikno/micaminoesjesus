@@ -55,7 +55,7 @@ const FONT = 'Arial';
   const box = (s, x, y, w, h, fill, o = {}) => s.addShape(o.ellipse ? pres.ShapeType.ellipse : o.round === false ? pres.ShapeType.rect : pres.ShapeType.roundRect, {
     x: I(x), y: I(y), w: I(w), h: I(h), fill: { color: fill, transparency: o.transparency || 0 },
     line: o.line ? { color: o.line, width: o.lineW || 0.75 } : { color: fill, width: 0, transparency: 100 },
-    rectRadius: o.r ?? 0.14, shadow: o.shadow ? { type: 'outer', color: '14293A', opacity: 0.12, blur: 8, offset: 3, angle: 90 } : undefined,
+    ...(o.ellipse || o.round === false ? {} : { rectRadius: Math.min(o.r ?? 0.14, I(Math.min(w, h)) / 2) }), // adj ≤ 50000 (PowerPoint) shadow: o.shadow ? { type: 'outer', color: '14293A', opacity: 0.12, blur: 8, offset: 3, angle: 90 } : undefined,
     ...nm(o.g, o.fx),
   });
   const txt = (s, text, x, y, w, h, o = {}) => s.addText(text, {

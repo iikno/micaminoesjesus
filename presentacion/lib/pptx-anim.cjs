@@ -23,6 +23,9 @@ async function animar(file, transitions, { D = 420, STEP = 260 } = {}) {
   for (let si = 0; si < slideFiles.length; si++) {
     const f = slideFiles[si];
     let xml = await zip.file(f).async('string');
+    // pptxgenjs da id 25 fijo al número de lámina: si choca con otra forma se renumera (ids únicos por lámina).
+    { const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map((m) => +m[1]); const max = Math.max(0, ...ids);
+      xml = xml.replace(/<p:cNvPr id="(\d+)" name="Slide Number Placeholder/g, (m, id) => (ids.filter((x) => x === +id).length > 1 ? `<p:cNvPr id="${max + 1}" name="Slide Number Placeholder` : m)); }
     const shapes = [];
     const re = /<p:cNvPr id="(\d+)" name="(anim\|[^"]+)"/g; let m;
     while ((m = re.exec(xml))) { const [, id, name] = m; const [, grp, fx] = name.split('|'); shapes.push({ id, grp: +grp, fx }); }
