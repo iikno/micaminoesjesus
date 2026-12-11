@@ -5,12 +5,12 @@
 const path = require('path');
 const PptxGenJS = require('pptxgenjs');
 const { animar, tagger } = require('../lib/pptx-anim.cjs');
-const { fit } = require('../lib/pptx-img.cjs');
+const { fit, compat } = require('../lib/pptx-img.cjs');
 const C = require('./contenido.cjs');
 
 const { HEX, TEXTOS: T, DJ, ORDER, SEASON, CONTACTO } = C;
 const OUT = path.join(C.HERE, '..', 'MCJ-Presentacion-MCJ.pptx');
-const img = (p) => (path.isAbsolute(p) ? p : path.join(C.ASSETS, p));
+const img = (p) => compat(path.isAbsolute(p) ? p : path.join(C.ASSETS, p));
 const FOTO = (k) => path.join(C.HERE, '..', 'fotos', `${k}.jpg`);
 const I = (pt) => pt / 72;
 const FONT = 'Arial';
@@ -64,7 +64,7 @@ const FONT = 'Arial';
     charSpacing: o.cs, lineSpacingMultiple: o.lh || 1.15, isTextBox: true, fit: 'none', ...nm(o.g, o.fx),
   });
   const pic = (s, p, x, y, w, h, o = {}) => s.addImage({
-    path: img(p), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round, ...nm(o.g, o.fx),
+    path: img(p), altText: path.basename(p, path.extname(p)), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round, ...nm(o.g, o.fx),
   });
   const head = (s, eyebrow, parts, dark) => {
     s.addText(eyebrow.toUpperCase(), { placeholder: 'eyebrow' });

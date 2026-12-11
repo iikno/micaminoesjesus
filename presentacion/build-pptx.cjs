@@ -5,12 +5,12 @@ const fs = require('fs');
 const path = require('path');
 const PptxGenJS = require('pptxgenjs');
 const JSZip = require('jszip');
-const { fit } = require('./lib/pptx-img.cjs');
+const { fit, compat } = require('./lib/pptx-img.cjs');
 
 const HERE = __dirname;
 const ASSETS = path.join(HERE, '../src/assets');
 const OUT = path.join(HERE, 'MCJ-Presentacion-Equipo.pptx');
-const img = (p) => (path.isAbsolute(p) ? p : path.join(ASSETS, p));
+const img = (p) => compat(path.isAbsolute(p) ? p : path.join(ASSETS, p));
 const FOTO = (k) => path.join(HERE, 'fotos', `${k}.jpg`); // recortes 1:1 para círculos
 const I = (pt) => pt / 72;
 
@@ -117,7 +117,7 @@ const READY_OVERRIDE = new Set(['Gólgota']);
     charSpacing: o.cs, lineSpacingMultiple: o.lh || 1.15, isTextBox: true, fit: 'none', ...nm(o.g, o.fx),
   });
   const pic = (s, p, x, y, w, h, o = {}) => s.addImage({
-    path: img(p), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round,
+    path: img(p), altText: path.basename(p, path.extname(p)), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round,
     transparency: o.transparency, ...nm(o.g, o.fx),
   });
   const titleRuns = (parts, dark) => parts.map((p, i) => (typeof p === 'string'
@@ -632,6 +632,8 @@ const READY_OVERRIDE = new Set(['Gólgota']);
     xml = xml.replace('</p:sld>', `${tr}${timing}</p:sld>`);
     zip.file(f, xml);
   }
+  const ct = await zip.file('[Content_Types].xml').async('string');
+  zip.file('[Content_Types].xml', ct.replace(/ContentType="image\/jpg"/g, 'ContentType="image/jpeg"'));
   // Reempaquetar solo archivos (sin entradas de carpeta, que fallan en servicios en la nube).
   const clean = new JSZip();
   for (const k of Object.keys(zip.files)) if (!zip.files[k].dir) clean.file(k, await zip.file(k).async('nodebuffer'), { createFolders: false });

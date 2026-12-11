@@ -22,4 +22,15 @@ function fit(p, x, y, w, h, contain = false) {
   return { x, y, w, h: w * ir, sizing: { type: 'cover', w, h } };
 }
 
-module.exports = { fit, dims };
+// PowerPoint web/móvil y Google Slides no aceptan WebP: se usa la copia JPG/PNG de presentacion/media.
+const path = require('path');
+const MEDIA = path.join(__dirname, '..', 'media');
+function compat(p) {
+  if (!/\.webp$/i.test(p)) return p;
+  const base = path.basename(p, path.extname(p));
+  const alt = ['.jpg', '.png'].map((e) => path.join(MEDIA, base + e)).find(fs.existsSync);
+  if (!alt) throw new Error(`Falta la copia JPG/PNG de ${p} en presentacion/media (conviértela antes de generar).`);
+  return alt;
+}
+
+module.exports = { fit, dims, compat };

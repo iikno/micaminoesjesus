@@ -62,6 +62,9 @@ async function animar(file, transitions, { D = 420, STEP = 260 } = {}) {
     xml = xml.replace(/<p:timing>[\s\S]*?<\/p:timing>/, '').replace(/<p:transition[\s\S]*?<\/p:transition>/, '');
     zip.file(f, xml.replace('</p:sld>', `${tr}${timing}</p:sld>`));
   }
+  // Tipo MIME estándar para JPG (pptxgenjs escribe image/jpg, que algunos visores rechazan).
+  const ct = await zip.file('[Content_Types].xml').async('string');
+  zip.file('[Content_Types].xml', ct.replace(/ContentType="image\/jpg"/g, 'ContentType="image/jpeg"'));
   // Reempaquetar solo archivos (las entradas de carpeta fallan en algunos visores en la nube).
   const clean = new JSZip();
   for (const k of Object.keys(zip.files)) if (!zip.files[k].dir) clean.file(k, await zip.file(k).async('nodebuffer'), { createFolders: false });
