@@ -5,6 +5,7 @@
 const path = require('path');
 const PptxGenJS = require('pptxgenjs');
 const { animar, tagger } = require('../lib/pptx-anim.cjs');
+const { fit } = require('../lib/pptx-img.cjs');
 const C = require('./contenido.cjs');
 
 const { HEX, TEXTOS: T, DJ, ORDER, SEASON, CONTACTO } = C;
@@ -63,8 +64,7 @@ const FONT = 'Arial';
     charSpacing: o.cs, lineSpacingMultiple: o.lh || 1.15, isTextBox: true, fit: 'none', ...nm(o.g, o.fx),
   });
   const pic = (s, p, x, y, w, h, o = {}) => s.addImage({
-    path: img(p), x: I(x), y: I(y), w: I(w), h: I(h),
-    sizing: { type: o.contain ? 'contain' : 'cover', w: I(w), h: I(h) }, rounding: !!o.round, ...nm(o.g, o.fx),
+    path: img(p), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round, ...nm(o.g, o.fx),
   });
   const head = (s, eyebrow, parts, dark) => {
     s.addText(eyebrow.toUpperCase(), { placeholder: 'eyebrow' });
@@ -344,7 +344,7 @@ const FONT = 'Arial';
 
   // APORTACIÓN
   {
-    const s = slide('MCJ_OSCURO', 'Cómo traernos', 'fadeSlow', 'No hay costo fijo: solo los materiales de la experiencia y un donativo de amor voluntario.');
+    const s = slide('MCJ_OSCURO', 'Cómo traernos', 'fadeSlow', 'No hay costo fijo: los materiales de la experiencia, un donativo de amor voluntario y, si aplica, viáticos del equipo (transporte, alojamiento en casa y alimentos).');
     head(s, 'Aportación', ['EVANGELIZAR ', { em: 'NO TIENE PRECIO' }], true);
     box(s, L, 166, 320, 300, HEX.gold, { g: 1, fx: 'zoom' });
     txt(s, 'SIN COSTO', L + 26, 196, 280, 44, { size: 36, bold: true, color: HEX.ink2, g: 1, fx: 'zoom' });
@@ -352,14 +352,14 @@ const FONT = 'Arial';
     txt(s, T.aportacion.texto, L + 26, 300, 268, 80, { size: 14, color: HEX.ink2, lh: 1.35, g: 1, fx: 'zoom' });
     txt(s, 'Mt 10:8 · “Gratis lo recibieron; denlo gratis.”', L + 26, 420, 268, 30, { size: 10.5, italic: true, color: HEX.ink2, g: 1, fx: 'zoom' });
     T.aportacion.puntos.forEach(([t, d], i) => {
-      const y = 166 + i * 124, g = 2 + i;
-      box(s, 392, y, 520, 112, HEX.inkSoft, { line: '2E475B', g });
-      txt(s, `0${i + 1}`, 414, y + 18, 50, 30, { size: 26, bold: true, color: HEX.gold, g });
-      txt(s, t, 474, y + 22, 420, 18, { size: 13, bold: true, cs: 1.5, color: HEX.bg, g });
-      txt(s, d, 474, y + 46, 420, 56, { size: 12.5, color: 'C9D1D8', lh: 1.3, g });
+      const y = 166 + i * 82, g = 2 + i;
+      box(s, 392, y, 520, 74, HEX.inkSoft, { line: '2E475B', g });
+      txt(s, `0${i + 1}`, 412, y + 14, 50, 30, { size: 24, bold: true, color: HEX.gold, g });
+      txt(s, t, 468, y + 12, 430, 16, { size: 12, bold: true, cs: 1.5, color: HEX.bg, g });
+      txt(s, d, 468, y + 31, 430, 40, { size: 11.5, color: 'C9D1D8', lh: 1.25, g });
     });
-    box(s, 392, 414, 520, 52, HEX.red, { g: 4, fx: 'wipe' });
-    txt(s, [{ text: 'Y EL ESPACIO  ', options: { bold: true, color: HEX.cream, charSpacing: 1.5 } }, { text: T.espacio, options: { color: HEX.white } }], 410, 414, 490, 52, { size: 12, valign: 'middle', g: 4, fx: 'wipe' });
+    box(s, 392, 414, 520, 52, HEX.red, { g: 5, fx: 'wipe' });
+    txt(s, [{ text: 'Y EL ESPACIO  ', options: { bold: true, color: HEX.cream, charSpacing: 1.5 } }, { text: T.espacio, options: { color: HEX.white } }], 410, 414, 490, 52, { size: 12, valign: 'middle', g: 5, fx: 'wipe' });
   }
 
   // CÓMO SOLICITAR

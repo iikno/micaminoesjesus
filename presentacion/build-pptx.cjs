@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const PptxGenJS = require('pptxgenjs');
 const JSZip = require('jszip');
+const { fit } = require('./lib/pptx-img.cjs');
 
 const HERE = __dirname;
 const ASSETS = path.join(HERE, '../src/assets');
@@ -116,8 +117,7 @@ const READY_OVERRIDE = new Set(['Gólgota']);
     charSpacing: o.cs, lineSpacingMultiple: o.lh || 1.15, isTextBox: true, fit: 'none', ...nm(o.g, o.fx),
   });
   const pic = (s, p, x, y, w, h, o = {}) => s.addImage({
-    path: img(p), x: I(x), y: I(y), w: I(w), h: I(h),
-    sizing: o.contain ? { type: 'contain', w: I(w), h: I(h) } : { type: 'cover', w: I(w), h: I(h) }, rounding: !!o.round,
+    path: img(p), ...fit(img(p), I(x), I(y), I(w), I(h), o.contain), rounding: !!o.round,
     transparency: o.transparency, ...nm(o.g, o.fx),
   });
   const titleRuns = (parts, dark) => parts.map((p, i) => (typeof p === 'string'

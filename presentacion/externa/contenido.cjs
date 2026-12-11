@@ -58,10 +58,11 @@ const TEXTOS = {
   espacio: 'Capilla con Sagrario y salón con sillas móviles.',
   aportacion: {
     titulo: 'Sin costo fijo',
-    texto: 'No cobramos por evangelizar. Solo pedimos dos cosas a la comunidad que nos recibe:',
+    texto: 'No cobramos por evangelizar. Solo pedimos a la comunidad que nos recibe que nos ayude con:',
     puntos: [
       ['LOS MATERIALES', 'Los materiales del retiro, taller u Hora Santa: los símbolos, impresos y lo necesario para las dinámicas. Te damos la lista completa.'],
       ['UN DONATIVO DE AMOR', 'Voluntario, del tamaño de tu corazón, para sostener el camino pastoral y el crecimiento de MCJ.'],
+      ['VIÁTICOS, SI APLICA', 'Transporte, alojamiento en una casa (no hotel) y alimentos para el equipo cuando la experiencia lo requiera.'],
     ],
   },
   publicos: [
@@ -73,7 +74,7 @@ const TEXTOS = {
   pasos: [
     ['ESCRÍBENOS', 'Por WhatsApp o Instagram. Cuéntanos quiénes son y qué buscan.'],
     ['ELEGIMOS JUNTOS', 'La experiencia ideal según su público, el tiempo litúrgico y el formato.'],
-    ['COORDINAMOS', 'Fecha, lugar, materiales y el equipo de servicio.'],
+    ['COORDINAMOS', 'Fecha, lugar, materiales y, si aplica, los viáticos del equipo.'],
     ['LO VIVIMOS', 'MCJ guía la experiencia; ustedes convocan y acompañan.'],
   ],
   // Actividades abiertas ya programadas (sin pilotos ni entregas internas).
