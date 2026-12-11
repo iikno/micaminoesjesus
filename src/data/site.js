@@ -4,7 +4,7 @@ export const VERSO = {
   cita: 'Josué 1:9',
 };
 
-export const INSTAGRAM_URL = 'https://instagram.com/micaminoesjesus';
+export const INSTAGRAM_URL = 'https://instagram.com/micaminoesjesusorg';
 
 // Header (dropdown) and footer (flat) share this list. `sub` = items under the Proyectos menu; `hint` = i18n key of the small caption.
 export const NAV = [

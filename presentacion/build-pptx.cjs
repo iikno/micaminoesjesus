@@ -547,7 +547,7 @@ const READY_OVERRIDE = new Set(['Gólgota']);
       ['ADOPTA UN DÉREJ', 'Un responsable por camino que cuide su avance y su calidad, como ya lo hacen el Padre, Angélica y Maribel.'],
       ['AYUDA A REDACTAR', `Hay ${total - ready.length} experiencias esperando su material. Tu talento cabe en alguna.`],
       ['SIRVE EN LOS PRÓXIMOS RETIROS', 'Levántate (feb), Fuiste Hecha Mujer (mar) y Barrabás (Semana Santa) necesitan manos.'],
-      ['ORA, INVITA Y COMPARTE', 'Invita a alguien, comparte @micaminoesjesus y suma ideas para Peregrinos.'],
+      ['ORA, INVITA Y COMPARTE', 'Invita a alguien, comparte @micaminoesjesusorg y suma ideas para Peregrinos.'],
     ];
     N.forEach(([t, d], i) => {
       const y = 166 + i * 82, g = 1 + i;

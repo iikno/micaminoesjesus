@@ -323,7 +323,7 @@ slides.push(`
     <div class="ask"><div class="k">01</div><div><b>Adopta un Dérej</b><span>Un responsable por camino que cuide su avance y su calidad.</span></div></div>
     <div class="ask"><div class="k">02</div><div><b>Ayuda a redactar</b><span>Hay ${total - ready.length} experiencias esperando su material. Tu talento cabe en alguna.</span></div></div>
     <div class="ask"><div class="k">03</div><div><b>Sirve en Adviento</b><span>Emmanuel y Camino a Belén necesitan manos: logística, música, intercesión, hospitalidad.</span></div></div>
-    <div class="ask"><div class="k">04</div><div><b>Ora y comparte</b><span>Invita a alguien y comparte @micaminoesjesus. Cada persona cuenta.</span></div></div>
+    <div class="ask"><div class="k">04</div><div><b>Ora y comparte</b><span>Invita a alguien y comparte @micaminoesjesusorg. Cada persona cuenta.</span></div></div>
   </div>
   <div class="band"></div>
   ${foot()}

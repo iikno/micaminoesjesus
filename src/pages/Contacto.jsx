@@ -58,7 +58,7 @@ export default function Contacto() {
             <p>{t('con.place')}</p>
             <h2 className="d">{t('con.write')}</h2>
             <ul>
-              <li><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><b>Instagram</b>@micaminoesjesus</a></li>
+              <li><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><b>Instagram</b>@micaminoesjesusorg</a></li>
               {/* shortcut: URL desconocida, agregar cuando el cliente la dé (Facebook, TikTok) */}
             </ul>
           </div>

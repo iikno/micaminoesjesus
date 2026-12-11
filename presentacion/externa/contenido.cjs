@@ -20,9 +20,10 @@ const HEX = {
 
 const CONTACTO = {
   whatsapp: '222 609 3097', waUrl: 'https://wa.me/522226093097',
-  instagram: '@micaminoesjesus', igUrl: 'https://instagram.com/micaminoesjesus',
+  instagram: '@micaminoesjesusorg', igUrl: 'https://instagram.com/micaminoesjesusorg',
+  web: 'micaminoesjesus.org', webUrl: 'https://micaminoesjesus.org',
   ciudad: 'Puebla, Puebla, México',
-  qrWa: path.join(HERE, 'qr-whatsapp.png'), qrIg: path.join(HERE, 'qr-instagram.png'),
+  qrWa: path.join(HERE, 'qr-whatsapp.png'), qrIg: path.join(HERE, 'qr-instagram.png'), qrWeb: path.join(HERE, 'qr-web.png'),
 };
 
 const TEXTOS = {

@@ -96,7 +96,7 @@ const FONT = 'Arial';
     box(s, L, 326, 330, 30, HEX.red, { r: 0.1, g: 4, fx: 'wipe' });
     txt(s, T.lema.toUpperCase(), L, 326, 330, 30, { size: 10, bold: true, cs: 1.5, color: HEX.white, align: 'center', valign: 'middle', g: 4, fx: 'wipe' });
     txt(s, 'Retiros, talleres y Horas Santas para colegios, parroquias, movimientos y familias.', L, 374, 360, 50, { size: 14, color: 'C9D1D8', lh: 1.4, g: 5, fx: 'fade' });
-    txt(s, `PUEBLA, MÉXICO  ·  ${CONTACTO.instagram.toUpperCase()}`, L, 506, 380, 14, { size: 8, bold: true, cs: 2, color: '8FA0AE' });
+    txt(s, `${CONTACTO.web.toUpperCase()}  ·  ${CONTACTO.instagram.toUpperCase()}`, L, 506, 390, 14, { size: 8, bold: true, cs: 2, color: '8FA0AE' });
   }
 
   // QUIÉNES SOMOS
@@ -377,10 +377,10 @@ const FONT = 'Arial';
     });
     box(s, L, 336, W, 140, HEX.ink, { g: 5, fx: 'zoom' });
     txt(s, 'ESCRÍBENOS', L + 26, 354, 300, 14, { size: 9.5, bold: true, cs: 2.5, color: HEX.gold, g: 5, fx: 'zoom' });
-    txt(s, [{ text: 'WhatsApp  ', options: { color: 'AEBBC6', fontSize: 13 } }, { text: CONTACTO.whatsapp, options: { bold: true, color: HEX.white, breakLine: true } }, { text: 'Instagram  ', options: { color: 'AEBBC6', fontSize: 13 } }, { text: CONTACTO.instagram, options: { bold: true, color: HEX.white } }], L + 26, 376, 420, 66, { size: 22, lh: 1.25, g: 5, fx: 'zoom' });
-    txt(s, CONTACTO.ciudad, L + 26, 446, 300, 16, { size: 10.5, color: 'AEBBC6', g: 5, fx: 'zoom' });
-    [[CONTACTO.qrWa, 'WHATSAPP'], [CONTACTO.qrIg, 'INSTAGRAM']].forEach(([q, l], i) => {
-      const x = 676 + i * 116;
+    txt(s, [{ text: 'WhatsApp  ', options: { color: 'AEBBC6', fontSize: 13 } }, { text: CONTACTO.whatsapp, options: { bold: true, color: HEX.white, breakLine: true } }, { text: 'Instagram  ', options: { color: 'AEBBC6', fontSize: 13 } }, { text: CONTACTO.instagram, options: { bold: true, color: HEX.white, breakLine: true } }, { text: 'Web  ', options: { color: 'AEBBC6', fontSize: 13 } }, { text: CONTACTO.web, options: { bold: true, color: HEX.white } }], L + 26, 372, 440, 80, { size: 19, lh: 1.2, g: 5, fx: 'zoom' });
+    txt(s, CONTACTO.ciudad, L + 26, 452, 300, 16, { size: 10.5, color: 'AEBBC6', g: 5, fx: 'zoom' });
+    [[CONTACTO.qrWa, 'WHATSAPP'], [CONTACTO.qrIg, 'INSTAGRAM'], [CONTACTO.qrWeb, 'WEB']].forEach(([q, l], i) => {
+      const x = 560 + i * 116;
       box(s, x, 348, 104, 104, HEX.white, { r: 0.08, g: 6, fx: 'zoom' });
       pic(s, q, x + 6, 354, 92, 92, { g: 6, fx: 'zoom' });
       txt(s, l, x, 456, 104, 12, { size: 7.5, bold: true, cs: 2, color: HEX.cream, align: 'center', g: 6, fx: 'zoom' });
@@ -451,15 +451,15 @@ const FONT = 'Arial';
     txt(s, [{ text: '“SÉ FUERTE Y ', options: { color: HEX.bg } }, { text: 'VALIENTE', options: { color: HEX.gold } }, { text: '”', options: { color: HEX.bg } }], L, 200, W, 46, { size: 34, bold: true, align: 'center', g: 2 });
     txt(s, 'JOSUÉ 1:9', L, 248, W, 16, { size: 11, bold: true, cs: 3, color: HEX.cream, align: 'center', g: 2 });
     txt(s, 'Gracias por abrirnos la puerta. Caminemos juntos.', L, 276, W, 22, { size: 14, italic: true, color: 'C9D1D8', align: 'center', g: 3, fx: 'fade' });
-    [[CONTACTO.qrWa, 'WHATSAPP', CONTACTO.whatsapp], [CONTACTO.qrIg, 'INSTAGRAM', CONTACTO.instagram]].forEach(([q, l, v], i) => {
-      const x = 300 + i * 200;
+    [[CONTACTO.qrWa, 'WHATSAPP', CONTACTO.whatsapp], [CONTACTO.qrIg, 'INSTAGRAM', CONTACTO.instagram], [CONTACTO.qrWeb, 'WEB', CONTACTO.web]].forEach(([q, l, v], i) => {
+      const x = 200 + i * 200;
       box(s, x + 40, 316, 100, 100, HEX.white, { r: 0.08, g: 4 + i, fx: 'zoom' });
       pic(s, q, x + 46, 322, 88, 88, { g: 4 + i, fx: 'zoom' });
       txt(s, l, x, 424, 180, 12, { size: 8, bold: true, cs: 2, color: HEX.gold, align: 'center', g: 4 + i, fx: 'zoom' });
       txt(s, v, x, 438, 180, 18, { size: 13, bold: true, color: HEX.bg, align: 'center', g: 4 + i, fx: 'zoom' });
     });
     txt(s, T.hashtags, L, 474, W, 16, { size: 10.5, bold: true, color: HEX.gold, align: 'center', g: 6, fx: 'fade' });
-    txt(s, '© 2026 MI CAMINO ES JESÚS · PUEBLA, MÉXICO', L, 506, W, 14, { size: 8, bold: true, cs: 2, color: '8FA0AE', align: 'center' });
+    txt(s, `© 2026 MI CAMINO ES JESÚS · ${CONTACTO.web.toUpperCase()} · PUEBLA, MÉXICO`, L, 506, W, 14, { size: 8, bold: true, cs: 2, color: '8FA0AE', align: 'center' });
   }
 
   await pres.writeFile({ fileName: OUT });

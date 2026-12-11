@@ -22,7 +22,7 @@ export default function Footer() {
           <h2>{t('nav.contacto')}</h2>
           <ul>
             <li><span>{t('con.place')}</span></li>
-            <li><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@micaminoesjesus</a></li>
+            <li><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@micaminoesjesusorg</a></li>
             <li><Link to={to('/aviso-de-privacidad')}>{t('footer.privacy')}</Link></li>
           </ul>
         </div>
