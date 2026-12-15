@@ -23,11 +23,11 @@
 | 6 | Espera 48 h para confirmar tras promoción; correo del inscrito verificado por enlace | Sec. 6 |
 | 7 | Equipo + bandeja de contacto = admin; XP Lev = pastoral | Matriz sec. 5 |
 | 8 | Retención propuesta aceptada | Sec. 10 |
-| 9 | **Despliegue: Docker gestionado por Coolify** (ya no Hostinger) | Sec. 11 |
+| 9 | **Despliegue: Docker gestionado por Dokploy** (ya no Hostinger) | Sec. 11 |
 | 10 | Traducción automática ES→EN desde el panel con **Claude API** (la llave ya está en `.env`); Escritura **no** se traduce a máquina | Sec. 9 |
 | 10b | Sin respuesta del aprobador: no se publica; recordatorios a ambos cada 48 h | Sec. 5 |
 | 10c | Eventos de entrada libre: `registration_mode = none \| own`; el calendario muestra "Entrada libre" | Sec. 4 y 6 |
-| 10d | Coolify ya instalado; **solo producción** (sin staging); pruebas locales con docker compose | Sec. 11 |
+| 10d | Dokploy como plataforma; **solo producción** (sin staging); pruebas locales con docker compose | Sec. 11 |
 | 11 | Menores: Simjá (≤12) los inscribe madre/padre/tutor; Oz (13-17) puede autoinscribirse | Sec. 6 y 12 |
 | 12 | Dominio `micaminoesjesus.org`; repo privado; panel solo en español, sitio público ES + EN | |
 
@@ -136,7 +136,7 @@ Toda escritura pasa por `audit(user, action, entity, before, after)` en la misma
 - **Uploads**: 8 MB, magic bytes (jpeg/png/webp), re-encode con sharp, nombre aleatorio, `nosniff`.
 - **reCAPTCHA v3** (contacto e inscripciones): token con `GC_SITE`, verificación con `GC_SECRET`, `success`, `action` y `score >= CAPTCHA_MIN_SCORE` (0.5); bajo umbral → `spam`. `GC_SITE` se entrega por `/api/public/config`, sin `VITE_*`.
 - Texto plano en correos y panel, SQL parametrizado, usuario MySQL solo DML, CSP con `google.com/recaptcha` y `gstatic.com`.
-- Secretos solo en Coolify (nunca en la imagen ni en el repo). Repo privado: rotar claves no es urgente, sí si alguien con acceso sale del equipo.
+- Secretos solo en Dokploy (nunca en la imagen ni en el repo). Repo privado: rotar claves no es urgente, sí si alguien con acceso sale del equipo.
 
 ## 9. Idioma (ES + EN) y traducción automática
 - **Público bilingüe**: `/` (ES) y `/en/...`, `<html lang>`, `hreflang` + `canonical`, selector, sitemap con ambas. Panel solo en español. UI en diccionario propio `src/i18n/{es,en}.js` + hook `t()` (sin `react-i18next`).
@@ -148,10 +148,10 @@ Toda escritura pasa por `audit(user, action, entity, before, after)` en la misma
 | Calidad ES→EN | Muy alta, natural | Media/baja, literal | Muy alta, entiende contexto doctrinal y respeta tono |
 | Glosario | Nativo (API de glosarios) | No; protección por marcadores | Se incluye en el prompt |
 | Privacidad | Externo; en el plan Free el texto puede usarse para mejorar el servicio, Pro no lo retiene | **Total**, queda en tu servidor | Externo; la API de empresa no entrena con tus datos por defecto (verificar condiciones) |
-| Infra | Ninguna | Contenedor extra en Coolify, ~2 GB RAM para modelos | Ninguna |
+| Infra | Ninguna | Contenedor extra en Dokploy, ~2 GB RAM para modelos | Ninguna |
 | Riesgo | Tope mensual con volcado inicial grande | Calidad insuficiente para textos doctrinales | Costos si se abusa; alucinar o "mejorar" texto |
   El contenido a traducir es **texto público del sitio** (no datos personales), así que el envío a un tercero es aceptable; **nunca** se traducen inscripciones, mensajes de contacto ni datos de usuarios.
-- **Decisión: Claude API por defecto** (`TRANSLATE_PROVIDER=claude`), con un modelo pequeño y rápido vigente (p. ej. `claude-haiku-5-5`; confirmar el id actual en la documentación antes de fijarlo en `TRANSLATE_MODEL`). Por qué: entiende contexto doctrinal, respeta tono y se le puede dar el glosario y reglas ("no traduzcas Dérej…", "deja las referencias bíblicas tal cual") en el **system prompt**. La llave ya existe en `.env`: la variable se llama **`CLAUDE`** (solo nombre, valor no revisado). Se recomienda renombrarla a `ANTHROPIC_API_KEY` en Coolify, o mapearla en `config.js`; si no es una llave de API de Anthropic, queda como pendiente. DeepL queda como adaptador de reserva; LibreTranslate se descarta (calidad débil y +2 GB de RAM).
+- **Decisión: Claude API por defecto** (`TRANSLATE_PROVIDER=claude`), con un modelo pequeño y rápido vigente (p. ej. `claude-haiku-5-5`; confirmar el id actual en la documentación antes de fijarlo en `TRANSLATE_MODEL`). Por qué: entiende contexto doctrinal, respeta tono y se le puede dar el glosario y reglas ("no traduzcas Dérej…", "deja las referencias bíblicas tal cual") en el **system prompt**. La llave ya existe en `.env`: la variable se llama **`CLAUDE`** (solo nombre, valor no revisado). Se recomienda renombrarla a `ANTHROPIC_API_KEY` en Dokploy, o mapearla en `config.js`; si no es una llave de API de Anthropic, queda como pendiente. DeepL queda como adaptador de reserva; LibreTranslate se descarta (calidad débil y +2 GB de RAM).
 - Controles de costo: traducir por ítem (no masivo), caché por `src_hash` (no retraduce si el ES no cambió), `max_tokens` acotado y tope mensual en `config`.
 - **Diseño**: botón "Traducir automáticamente" por ítem en el panel → `POST /api/admin/translate` envía los campos ES (título, resumen, temas del `body`…) y guarda el resultado en `translations` como **borrador `source='auto'`** con `src_hash` del ES; al editar un humano pasa a `source='humano'`; si cambia el ES queda marcada "desactualizada". La interfaz sola: `translate(textos[], {from:'es', to:'en', glossary}) → textos[]` (un archivo, ~60 líneas, un adaptador por proveedor).
 - **Glosario** (`glossary`): modo `keep` (no traducir: Dérej Guibor/Kavod/Mesharét/Simjá/Oz/Jaím, nombres hebreos, XP Lev, Peregrinos, nombres de retiros) y `map` (término → traducción fija, p. ej. "Hora Santa" → "Holy Hour"). Con Claude va en el **system prompt**; con otros proveedores, glosario nativo o marcadores `⟦n⟧` que se restauran. Siempre se valida que los términos `keep` sigan presentes.
@@ -173,19 +173,19 @@ Toda escritura pasa por `audit(user, action, entity, before, after)` en la misma
 | Sesiones | máx. 30 días; expiradas se purgan a diario |
 `jobs/retention.js` (idempotente, registra cuántas filas borró). Debe declararse en el aviso de privacidad. En la misma corrida **horaria** también: expira promociones de lista de espera (48 h), envía el recordatorio de verificación a las 24 h y expira inscripciones no verificadas a las 72 h, y manda recordatorios de revisión cada 48 h a admin y asesor. Las purgas pesadas de retención solo a las 03:00.
 
-## 11. Despliegue: Docker + Coolify
-**Arquitectura (1 recurso en Coolify + MySQL externo en AWS RDS)**
+## 11. Despliegue: Docker + Dokploy
+**Arquitectura (1 aplicación Compose en Dokploy + MySQL externo en AWS RDS)**
 1. **Application `mcj`** desde el repo Git (build pack **Docker Compose**, `docker-compose.yml` con solo el servicio `app`): una sola imagen donde la API Node sirve la API, el `dist/` del front y `/uploads` (`@fastify/static`, cache largo en estáticos). Menos contenedores que web+api separados; si luego se quiere nginx aparte, se pasa a build pack **Docker Compose** con `web` (nginx estático) + `api`.
-2. **MySQL 8 externo en AWS RDS** (no es recurso de Coolify ni servicio del compose); `DB_HOST` es el endpoint de RDS, `DB_SSL=1`, y el Security Group solo permite 3306 desde la IP del servidor de Coolify. Respaldos: automáticos y snapshots de RDS.
+2. **MySQL 8 externo en AWS RDS** (no es recurso de Dokploy ni servicio del compose); `DB_HOST` es el endpoint de RDS, `DB_SSL=1`, y el Security Group solo permite 3306 desde la IP del servidor de Dokploy. Respaldos: automáticos y snapshots de RDS.
 - **Dockerfile** multi-stage: etapa 1 `node:24-bookworm-slim` hace `npm ci && npm run build`; etapa 2 (`node:24-bookworm-slim`) copia `server/`, `src/i18n/meta.js` (títulos SEO), `dist/` y deps de producción (`npm ci --omit=dev`; argon2/sharp con binarios nativos funcionan en Debian slim), usuario no root (`USER node`), `EXPOSE 3000`, `VOLUME /data/uploads`, `HEALTHCHECK` a `/api/health`, `CMD ["node","server/index.js"]`. Las migraciones corren al arrancar dentro de `server/index.js`, antes de `listen` (no hay `npm run migrate` ni comando de pre-despliegue).
-- **Dominio y HTTPS**: se configura `micaminoesjesus.org` (y `www` → redirección) en la aplicación; el **proxy de Coolify (Traefik)** emite y renueva Let's Encrypt. **Se elimina Caddy/certbot.**
-- **Variables**: se cargan en la UI de Coolify (marcar como runtime y secretas); no hay `.env` en el repo ni en la imagen. `.env.example` solo documenta los nombres.
+- **Dominio y HTTPS**: se configura `micaminoesjesus.org` (y `www` → redirección) en la aplicación; el **proxy de Dokploy (Traefik)** emite y renueva Let's Encrypt. **Se elimina Caddy/certbot.**
+- **Variables**: se cargan en el panel de Dokploy (pestaña Environment; llegan al contenedor solo por las entradas `${VAR}` del compose); no hay `.env` en el repo ni en la imagen. `.env.example` solo documenta los nombres.
 - **Almacenamiento persistente**: volumen con nombre del compose montado en `UPLOADS_DIR=/data/uploads`; la BD vive en RDS.
-- **Backups**: la BD usa los **respaldos automáticos y snapshots de RDS** (retención configurable); el siguiente texto sobre S3 aplica a los uploads. **¿Por qué S3?** Si el servidor o su disco muere, los respaldos guardados en el mismo servidor mueren con él; S3 es solo "otro lugar fuera del servidor". **Destino decidido: AWS S3.** Las credenciales ya existen en `.env` (nombres: `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`; no hay `S3_ENDPOINT` porque es AWS nativo); se cargan en Coolify como destino S3 y para el `rclone` de uploads. Buenas prácticas: usuario IAM con permisos **solo** sobre ese bucket, bucket privado con cifrado y versionado, regla de ciclo de vida alineada a la retención (sec. 10). Para este volumen cuesta pocos pesos al mes (verificar precios vigentes). **Plan B (riesgoso)**: backups locales de Coolify + descarga manual periódica; depende de acordarse, no se recomienda. El volumen de uploads no lo respalda Coolify de forma nativa (verificar en la versión instalada): una **Scheduled Task** semanal/diaria ejecuta `rclone sync /data/uploads s3:...` desde el contenedor, o un contenedor sidecar con ese comando. Los backups contienen datos personales: cifrar (SSE del bucket o `rclone crypt`) y aplicar la retención de la sec. 10. **Prueba de restauración trimestral.**
-- **Healthchecks**: el de Coolify/Docker sobre `/api/health` (comprueba BD) habilita despliegues sin corte (rolling) y reinicio automático.
-- **Cron / retención**: recomiendo una **Scheduled Task de Coolify** (`node server/jobs/retention.js`, horaria) porque tiene log visible y no se duplica si hay más de una réplica ni se pierde al reiniciar; alternativa, `node-cron` dentro de la API (más simple pero se ejecuta por réplica).
-- **Entornos**: Coolify ya instalado; **solo producción** (sin staging ni previews). Nota de seguridad: (1) se prueba todo en local con `docker compose` + MySQL local sembrado (`seed`) y `MAIL_DISABLED=true` antes de desplegar; (2) las migraciones deben ser **retrocompatibles** (agregar columnas/tablas, no renombrar ni borrar en el mismo despliegue; el código nuevo y el viejo deben convivir) para poder volver a la imagen anterior; (3) **backup de la BD justo antes de cada despliegue** que traiga migraciones (snapshot manual de RDS o `mysqldump` previo) y rollback documentado.
-- **Servidor**: VPS con Coolify instalado (≥2 vCPU / 4 GB RAM sugerido; sin LibreTranslate no hace falta más); firewall solo 80/443/22, panel de Coolify tras dominio con HTTPS y 2FA, SSH solo por llave, actualizaciones automáticas.
+- **Backups**: la BD usa los **respaldos automáticos y snapshots de RDS** (retención configurable); el siguiente texto sobre S3 aplica a los uploads. **¿Por qué S3?** Si el servidor o su disco muere, los respaldos guardados en el mismo servidor mueren con él; S3 es solo "otro lugar fuera del servidor". **Destino decidido: AWS S3.** Las credenciales ya existen en `.env` (nombres: `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`; no hay `S3_ENDPOINT` porque es AWS nativo); se cargan en Dokploy como destino S3 y para el `rclone` de uploads. Buenas prácticas: usuario IAM con permisos **solo** sobre ese bucket, bucket privado con cifrado y versionado, regla de ciclo de vida alineada a la retención (sec. 10). Para este volumen cuesta pocos pesos al mes (verificar precios vigentes). **Plan B (riesgoso)**: backups locales de Dokploy + descarga manual periódica; depende de acordarse, no se recomienda. Dokploy ofrece *Volume Backups* solo para volúmenes con nombre de Docker (por verificar en la versión instalada que el destino S3 y el volumen `uploads` lo soporten): una **Schedule** de Dokploy semanal/diaria ejecuta `rclone sync /data/uploads s3:...` desde el contenedor, o un contenedor sidecar con ese comando. Los backups contienen datos personales: cifrar (SSE del bucket o `rclone crypt`) y aplicar la retención de la sec. 10. **Prueba de restauración trimestral.**
+- **Healthchecks**: el de Dokploy/Docker sobre `/api/health` (comprueba BD) habilita despliegues sin corte (rolling) y reinicio automático.
+- **Cron / retención**: recomiendo una **Schedule de Dokploy** (tipo Compose) (`node server/jobs/retention.js`, horaria) porque tiene log visible y no se duplica si hay más de una réplica ni se pierde al reiniciar; alternativa, `node-cron` dentro de la API (más simple pero se ejecuta por réplica).
+- **Entornos**: Dokploy como plataforma; **solo producción** (sin staging ni previews). Nota de seguridad: (1) se prueba todo en local con `docker compose` + MySQL local sembrado (`seed`) y `MAIL_DISABLED=true` antes de desplegar; (2) las migraciones deben ser **retrocompatibles** (agregar columnas/tablas, no renombrar ni borrar en el mismo despliegue; el código nuevo y el viejo deben convivir) para poder volver a la imagen anterior; (3) **backup de la BD justo antes de cada despliegue** que traiga migraciones (snapshot manual de RDS o `mysqldump` previo) y rollback documentado.
+- **Servidor**: VPS con Dokploy instalado (≥2 vCPU / 4 GB RAM sugerido; sin LibreTranslate no hace falta más); firewall solo 80/443/22, panel de Dokploy tras dominio con HTTPS y 2FA, SSH solo por llave, actualizaciones automáticas.
 - **Correo**: SPF, DKIM y DMARC de `micaminoesjesus.org`; `SMTP_FROM=no-reply@micaminoesjesus.org`. Sin esto, los avisos de aprobación e inscripción caen en spam.
 - **SEO**: el servidor inyecta `<title>` y metas OG por ruta e idioma en `index.html` y genera `sitemap.xml` bilingüe; el front hace fetch en runtime (lo programado se publica solo, sin rebuild).
 
@@ -202,7 +202,7 @@ Toda escritura pasa por `audit(user, action, entity, before, after)` en la misma
   2. El formulario de contacto tampoco debe ir a producción sin aviso publicado, aunque sea borrador revisado.
   3. Inscripciones de menores, hasta confirmar el criterio legal.
 
-## 13. `.env.example` (nombres; en producción van en la UI de Coolify)
+## 13. `.env.example` (nombres; en producción van en el panel de Dokploy)
 ```
 NODE_ENV=production
 PORT=3000
@@ -241,12 +241,12 @@ La BD es RDS externa: no hay `MYSQL_ROOT_PASSWORD` ni servicio `db` en el compos
 | F2 | `/server`, migraciones, auth con 4 roles, sesiones, permisos, audit, seed, estados + revisión + correos | 8-10 días |
 | F3 | Panel: usuarios, Dérej/retiros + ediciones, peregrinaciones, equipo, XP Lev, medios con sharp, cola de revisión + preview + erratas, editor EN, **traducción automática + glosario**, calendario derivado, audit | 12-16 días |
 | F4 | Contacto (reCAPTCHA v3, correo + bandeja) + **inscripciones** (retiros y peregrinaciones, verificación de correo, cupo, espera 48 h, tutor Simjá, permiso 13-17, CSV, cifrado) | 9-12 días |
-| F5 | Dockerfile, Coolify (app + MySQL + dominio + variables + backups S3 + tarea de retención), SPF/DKIM/DMARC, OG/sitemap bilingüe, restauración probada | 3-5 días |
+| F5 | Dockerfile, Dokploy (app + MySQL + dominio + variables + backups S3 + tarea de retención), SPF/DKIM/DMARC, OG/sitemap bilingüe, restauración probada | 3-5 días |
 **Total: ~8-11 semanas** a medio tiempo (antes 7-10). F1 y F2 pueden ir en paralelo. Riesgos de desvío: entidad legal/aviso (bloquea F4 en producción) y revisión de las traducciones EN.
 
 ## 16. Preguntas abiertas
 1. **Entidad legal**: ¿fecha estimada de constitución y quién será el representante? Hasta entonces, alergias e inscripciones de menores no salen (bloqueador).
-2. **Backups**: AWS S3 decidido; confirmar que el usuario IAM tenga permisos mínimos (solo ese bucket) y quién custodia las llaves. ¿Specs del servidor de Coolify?
+2. **Backups**: AWS S3 decidido; confirmar que el usuario IAM tenga permisos mínimos (solo ese bucket) y quién custodia las llaves. ¿Specs del servidor de Dokploy?
 3. **Traducción y Biblia**: ¿la variable `CLAUDE` del `.env` es una llave de API de Anthropic (renombrar a `ANTHROPIC_API_KEY`)? RSV-2CE confirmada: verificar crédito y límite de versículos con el editor. ¿Quién captura los versículos EN?
 4. **Menores**: confirmar con asesoría la casilla de permiso en 13-17 y qué datos mínimos se piden al tutor; ¿Oz también tiene eventos con menores de 13?
 5. **Fotos de menores**: criterio de consentimiento parental (pendiente).
@@ -255,4 +255,4 @@ La BD es RDS externa: no hay `MYSQL_ROOT_PASSWORD` ni servicio `db` en el compos
 8. **Retrocompatibilidad**: ¿se acepta la política de migraciones aditivas + backup previo a cada despliegue (sec. 11) como única red de seguridad al no haber staging?
 
 ## Pendiente de verificar
-No se revisó en detalle `XpLev.jsx`, `Nosotros.jsx` ni `ProyectoDetalle.jsx` (los modelos `xplev_items` y `team_members` son provisionales). A confirmar con fuentes oficiales o asesoría: LFPDPPP 2025 (incluido el plazo de 20 días hábiles), términos de cita de RSV-2CE y NABRE, condiciones de datos de la API de Claude, precios vigentes de S3, y si la versión de Coolify instalada respalda volúmenes de aplicación. Del `.env` solo se leyó el nombre de la variable `CLAUDE`, no su valor.
+No se revisó en detalle `XpLev.jsx`, `Nosotros.jsx` ni `ProyectoDetalle.jsx` (los modelos `xplev_items` y `team_members` son provisionales). A confirmar con fuentes oficiales o asesoría: LFPDPPP 2025 (incluido el plazo de 20 días hábiles), términos de cita de RSV-2CE y NABRE, condiciones de datos de la API de Claude, precios vigentes de S3, y si la versión de Dokploy instalada respalda volúmenes de aplicación. Del `.env` solo se leyó el nombre de la variable `CLAUDE`, no su valor.

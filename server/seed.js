@@ -8,7 +8,7 @@ import { buildSql } from './cli/gen-seed-sql.js';
 import mysql from 'mysql2/promise';
 
 // Production is seeded by the migration on deploy; this script is for local databases only.
-if (!['localhost', '127.0.0.1', 'db'].includes(config.DB_HOST) && process.env.ALLOW_REMOTE_SEED !== '1') {
+if (!['localhost', '127.0.0.1', 'db-mcj'].includes(config.DB_HOST) && process.env.ALLOW_REMOTE_SEED !== '1') {
   console.error('Refusing to seed a non-local DB_HOST (set ALLOW_REMOTE_SEED=1 to override).');
   process.exit(1);
 }

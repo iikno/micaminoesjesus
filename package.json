@@ -16,7 +16,7 @@
     "create-admin": "node server/cli/create-admin.js",
     "job:hourly": "node server/jobs/hourly.js",
     "test": "node --test server/test/",
-    "db:up": "docker compose -f docker-compose.local.yml --env-file .env.local up -d --wait db",
+    "db:up": "docker compose -f docker-compose.local.yml --env-file .env.local up -d --wait db-mcj",
     "db:down": "docker compose -f docker-compose.local.yml --env-file .env.local down"
   },
   "dependencies": {

@@ -17,7 +17,7 @@ import { panelRedirect } from './lib/pwa.js';
 import seoRoutes, { onPanelHost, renderPage } from './routes/seo.js';
 
 export async function buildApp() {
-  // Behind Coolify's Traefik the real client IP is in X-Forwarded-For (needed for rate limits and audit).
+  // Behind Dokploy's Traefik the real client IP is in X-Forwarded-For (needed for rate limits and audit).
   const app = Fastify({ logger: { level: config.isProd ? 'info' : 'debug', redact: ['req.headers.cookie', 'req.headers.authorization'] }, trustProxy: config.isProd, bodyLimit: 2 * 1024 * 1024 });
 
   await app.register(helmet, {

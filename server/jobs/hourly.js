@@ -1,4 +1,4 @@
-// Coolify Scheduled Task, hourly: `node server/jobs/hourly.js`. Idempotent; never publishes anything unapproved.
+// Dokploy Schedule (Compose type, service app-mcj), hourly: `node server/jobs/hourly.js`. Idempotent; never publishes anything unapproved.
 import { pathToFileURL } from 'node:url';
 import { ENTITIES } from '../lib/entities.js';
 import { labelOf, notifyReminders } from '../lib/notify.js';

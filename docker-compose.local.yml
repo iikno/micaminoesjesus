@@ -1,10 +1,10 @@
-# LOCAL development only (production compose for Coolify is docker-compose.yml).
+# LOCAL development only (production compose for Dokploy is docker-compose.yml).
 # Always run with: docker compose -f docker-compose.local.yml --env-file .env.local ...  (npm run db:up)
 # so Compose never reads the real .env. The credentials below belong to a throwaway local container
 # bound to 127.0.0.1 and must match your .env.local.
 name: mcj-local
 services:
-  db:
+  db-mcj:
     image: mysql:8
     restart: unless-stopped
     environment:
@@ -20,13 +20,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
-  # Production image check: docker compose -f docker-compose.local.yml --env-file .env.local --profile app up --build app
-  app:
+  # Production image check: docker compose -f docker-compose.local.yml --env-file .env.local --profile app up --build app-mcj
+  app-mcj:
     profiles: [app]
     build: .
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { db-mcj: { condition: service_healthy } }
     environment:
-      DB_HOST: db
+      DB_HOST: db-mcj
       DB_PORT: '3306'
       DB_USER: mcj
       DB_PASS: mcj_local_dev

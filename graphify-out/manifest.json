@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795532080.350742,
-    "seen": 1795533171.5776002,
-    "ast_hash": "de30027acb7efd7f61a677abbfd33e29",
+    "mtime": 1797351509.988109,
+    "seen": 1797351577.676506,
+    "ast_hash": "fa08d482bbc0d56feed347cbd55d4359",
     "semantic_hash": ""
   },
   "presentacion/build-equipo.mjs": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "server/app.js": {
-    "mtime": 1795533051.018185,
-    "seen": 1795533171.5776074,
-    "ast_hash": "a14595298842a050d0644fea40deb5e0",
+    "mtime": 1797351509.9974327,
+    "seen": 1797351577.6765192,
+    "ast_hash": "18ab031b56c00105632adfec3702c8ea",
     "semantic_hash": ""
   },
   "server/cli/create-admin.js": {
@@ -768,9 +768,9 @@
     "semantic_hash": ""
   },
   "server/config.js": {
-    "mtime": 1795533051.018185,
-    "seen": 1795533171.5776138,
-    "ast_hash": "7c66d65f00ad652411950dbe2cd83a2d",
+    "mtime": 1797351510.0094314,
+    "seen": 1797351577.6765275,
+    "ast_hash": "dbc400311d493b2c0e0cb4d55ac8bdb1",
     "semantic_hash": ""
   },
   "server/db.js": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "server/jobs/hourly.js": {
-    "mtime": 1795532080.397346,
-    "seen": 1795533171.5776181,
-    "ast_hash": "f14223027f26d75f4f0d1a743d9f22df",
+    "mtime": 1797351510.0044324,
+    "seen": 1797351577.676534,
+    "ast_hash": "19344f9cabfb6ccbae2a036e80a53758",
     "semantic_hash": ""
   },
   "server/lib/audit.js": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "server/seed.js": {
-    "mtime": 1795488477.977929,
-    "seen": 1795533171.5776947,
-    "ast_hash": "dd0d17460b9d978038fa74152948711c",
+    "mtime": 1797351509.9911082,
+    "seen": 1797351577.6766212,
+    "ast_hash": "0e9e5690b81b04f6694a8c36c57386db",
     "semantic_hash": ""
   },
   "server/test/calendar.test.js": {
@@ -936,15 +936,15 @@
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1795532079.4894862,
-    "seen": 1795533171.5778391,
-    "ast_hash": "dbda5f6b27443d14b33625172ac34113",
+    "mtime": 1797351509.9811082,
+    "seen": 1797351577.676817,
+    "ast_hash": "dbdb462daac344c45339ed5e0fb924e1",
     "semantic_hash": ""
   },
   "docs/plan-backend.md": {
-    "mtime": 1795533051.015189,
-    "seen": 1795533171.5778415,
-    "ast_hash": "246328018aa9443528413aba0b2dec2b",
+    "mtime": 1797351524.0678575,
+    "seen": 1797351577.6768205,
+    "ast_hash": "ebcb373cde7e1ee5fda2f1dafe51c3d3",
     "semantic_hash": ""
   },
   "src/panel/Admin.jsx": {
@@ -1019,12 +1019,6 @@
     "ast_hash": "179fffd71929eb668d835de7ce858361",
     "semantic_hash": ""
   },
-  "docs/deploy-coolify.md": {
-    "mtime": 1795533051.0141792,
-    "seen": 1795533171.5778403,
-    "ast_hash": "48a6c54ab747e462c8b1e5707e68b403",
-    "semantic_hash": ""
-  },
   "server/migrations/003_media.sql": {
     "mtime": 1795462398.2574768,
     "seen": 1795533171.5776684,
@@ -1038,9 +1032,9 @@
     "semantic_hash": ""
   },
   "docker-compose.local.yml": {
-    "mtime": 1795462398.229188,
-    "seen": 1795533171.5778375,
-    "ast_hash": "0f0950974a2ee70956e5642af6ea859c",
+    "mtime": 1797351509.9841082,
+    "seen": 1797351577.6768155,
+    "ast_hash": "7e23f5ca3c3a47852f2fe4d8000e7abb",
     "semantic_hash": ""
   },
   "server/lib/content.js": {
@@ -2127,6 +2121,12 @@
     "mtime": 1795541951.5770936,
     "seen": 1795584035.4214807,
     "ast_hash": "0d1f8fe504dfa78ad12796ec6bb432cd",
+    "semantic_hash": ""
+  },
+  "docs/deploy-dokploy.md": {
+    "mtime": 1797351551.731765,
+    "seen": 1797351577.6768184,
+    "ast_hash": "75f8ec8c97573c2d8562dd41a890737b",
     "semantic_hash": ""
   }
 }

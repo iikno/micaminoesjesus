@@ -1,4 +1,4 @@
-# One image: Fastify serves the built SPA (dist/), /api and /uploads. Coolify's Traefik terminates HTTPS.
+# One image: Fastify serves the built SPA (dist/), /api and /uploads. Dokploy's Traefik terminates HTTPS.
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

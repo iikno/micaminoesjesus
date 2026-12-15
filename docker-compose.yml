@@ -1,10 +1,11 @@
-# PRODUCTION compose for Coolify (build pack Docker Compose). Variables come from the Coolify UI.
+# PRODUCTION compose for Dokploy (Compose type Docker Compose). Panel variables are saved to a .env beside this file; they only reach the container through the ${VAR} entries below.
 # Do NOT run it locally: Compose would read .env (live RDS credentials). Local dev uses docker-compose.local.yml.
 # MySQL is external (AWS RDS); there is no db service.
 name: mcj
 services:
-  app:
+  app-mcj:
     build: .
+    networks: [dokploy-network]
     restart: unless-stopped
     expose: ['3000']
     environment:
@@ -46,3 +47,6 @@ services:
     volumes: [uploads:/data/uploads]
 volumes:
   uploads:
+networks:
+  dokploy-network:
+    external: true
